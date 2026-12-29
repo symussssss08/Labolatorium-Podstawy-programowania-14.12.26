@@ -275,6 +275,147 @@ using namespace std;
     }
 
 
+    void deleteAll(int key)
+    {
+       Node* element = head; 
+       Node* prev = nullptr; 
+
+       while (element != nullptr)
+       {
+           if (element->key == key)
+           {
+               Node* toDelete = element; 
+
+               if (prev == nullptr)
+               {
+                   head = element->next; 
+               }
+               else
+               {
+                   prev->next = element->next; 
+               }
+               element = element->next; 
+               delete toDelete; 
+           }
+           else
+           {
+               prev = element; 
+               element = element->next; 
+           }
+       }
+       
+    }
+
+
+    void reverseList()
+    {
+        if (head == nullptr || head->next == nullptr)
+        {
+            return; 
+        }
+
+
+        Node* element = head;
+        lastAdded = head;
+        Node* prev = nullptr;
+        Node* nextNode = nullptr;
+
+
+        while (element != nullptr)
+        {
+            nextNode = element->next; 
+            element->next = prev; 
+            prev = element;
+            element = nextNode; 
+        }
+        head = prev; 
+    }
+
+    Node* copyList(Node* sourceHead)
+    {
+        if (sourceHead == nullptr)
+        {
+            return nullptr; 
+        }
+        
+
+        Node* newHead = new Node; 
+
+        newHead->key = sourceHead->key; 
+        newHead->data = sourceHead->data; 
+        newHead->next = nullptr; 
+        Node* newCurrent = newHead; 
+        Node* oldCurrent = sourceHead->next; 
+        while (oldCurrent != nullptr)
+        {
+            Node* newNode = new Node; 
+            newNode->key = oldCurrent->key; 
+            newNode->data = oldCurrent->data; 
+            newNode->next = nullptr; 
+            newCurrent->next = newNode;
+            newCurrent = newNode; 
+            oldCurrent = oldCurrent->next; 
+        }
+        return newHead; 
+    }
+
+    void printList(Node* start)
+    {
+        Node* current = start; 
+        while (current != nullptr)
+        {
+            cout << "(" << current->key << ", " << current->data << ") ->";
+            current = current->next; 
+        }
+        cout << "nullptr\n";
+    }
+
+    void freeList(Node*& start)
+    {
+        while (start != nullptr)
+        {
+             Node* toDelete = start; 
+             start = start->next; 
+             delete toDelete; 
+        }
+    }
+
+
+    Node* findNode(int key)
+    {
+        Node* element = head; 
+
+        while (element != nullptr)
+        {
+            if (element->key == key)
+            {
+                return element; 
+            }
+            else
+            {
+                element = element->next; 
+            }
+        }
+        return nullptr; 
+      
+    }
+
+
+    void showSearchResult(Node* found, int key)
+    {
+        if (found != nullptr)
+        {
+            cout << found->key << " " << found->data << endl; 
+        }
+        else
+        {
+            cout << "Elementu o podanym kluczu nie ma" << endl; 
+        }
+    }
+
+
+
+
 
   
 
@@ -327,7 +468,7 @@ int main()
     displayList(); 
 
     int numer; 
-    cout << "Ktory element usunac?"; 
+    cout << "Ktory element usunac? (ponumerowane nie przezemnie)"; 
     cin >> numer; 
     if (numer < 1 || numer > n)
     {
@@ -375,6 +516,46 @@ int main()
     cout << "Podaj numer szukanego elementu";
     cin >> z; 
     info(foundNode(z)); 
+    int y; 
+    cout << "Podaj klucz elementu ktorego chcesz usunac: "; 
+    cin >> y; 
+    deleteAll(y);
+    displayList(); 
+
+
+    Node* copiedHead = copyList(head);
+
+
+    cout << "Oryginal: ";
+    printList(head); 
+    cout << "Kopia: ";
+    printList(copiedHead); 
+
+    if (copiedHead != nullptr)
+    {
+        copiedHead->key = 999; 
+    }
+
+
+    cout << "\nPo modyfikacji kopii:\n";
+    cout << "Oryginal: ";
+    printList(head);
+    cout << "Kopia: ";
+    printList(copiedHead); 
+    displayList(); 
+    freeList(head); 
+    freeList(copiedHead); 
+
+
+    int u; 
+    cout << "Podaj klucz ktory chcesz znalezc";
+    cin >> u; 
+    showSearchResult(findNode(u), u);
+
+
+
+
+    return 0; 
 
 
        
