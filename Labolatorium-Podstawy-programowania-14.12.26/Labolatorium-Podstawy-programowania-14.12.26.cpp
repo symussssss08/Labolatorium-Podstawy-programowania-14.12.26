@@ -447,7 +447,11 @@ int main()
     usunPierwszyElement();
     cout << "Nowa zawartosc listy: ";
     wyswietl(head);
-    */
+    
+    
+
+    //======Zadania======
+
 
     int n, key; 
     string data; 
@@ -543,8 +547,7 @@ int main()
     cout << "Kopia: ";
     printList(copiedHead); 
     displayList(); 
-    freeList(head); 
-    freeList(copiedHead); 
+    
 
 
     int u; 
@@ -553,21 +556,170 @@ int main()
     showSearchResult(findNode(u), u);
 
 
+    freeList(head);
+    freeList(copiedHead);
+
 
 
     return 0; 
 
 
-       
+    */
 
+
+    // to samo ale do analizowania
+
+
+
+    int n, key;
+    string data;
+    cout << "Enter the number of nodes: ";
+    cin >> n;
+    cout << "[DEBUG] n = " << n << ", head = " << head << endl;
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Enter key and data for node " << i + 1 << ": " << endl;
+        cout << "Please write integer number: ";
+        cin >> key;
+        cout << "Please write any string: ";
+        cin >> data;
+
+        cout << "[DEBUG] Przed insertNode: i=" << i << ", head=" << head << endl;
+        insertNode(key, data);
+        cout << "[DEBUG] Po insertNode(" << key << ", " << data << "): head=" << head << endl;
+    }
+
+    cout << "\nThe entire list: " << endl;
+    displayList();
+
+    int numer;
+    cout << "Ktory element usunac (ponumerowane nie przezemnie): ";
+    cin >> numer;
+    if (numer < 1 || numer > n)
+    {
+        cout << "Nieprawidlowy numer!" << endl;
+        return 0;
+    }
+
+    Node* elementToRemove = head;
+    cout << "[DEBUG] Start szukania do usuniecia: elementToRemove = head (" << elementToRemove << ")" << endl;
+    for (int i = 1; i < numer; i++)
+    {
+        cout << "[DEBUG] Krok i=" << i << ": przed przesunieciem elementToRemove=" << elementToRemove;
+        if (elementToRemove != nullptr)
+            cout << " (key=" << elementToRemove->key << ")";
+        cout << endl;
+
+        elementToRemove = elementToRemove->next;
+
+        cout << "[DEBUG] Krok i=" << i << ": po przesunieciu elementToRemove=" << elementToRemove;
+        if (elementToRemove != nullptr)
+            cout << " (key=" << elementToRemove->key << ")";
+        cout << endl;
+    }
+
+    if (elementToRemove != nullptr)
+    {
+        cout << "[DEBUG] Usuwam wezel pod adresem " << elementToRemove
+            << " (key=" << elementToRemove->key << ", data=" << elementToRemove->data << ")" << endl;
+        deleteElement(elementToRemove);
+        cout << "Lista po usunieciu: " << endl;
+        displayList();
+        n--;
+        cout << "[DEBUG] Po usunieciu: n = " << n << ", head = " << head << endl;
+    }
+    else
+    {
+        cout << "Nie ma takiego elementu!" << endl;
+    }
+
+    int element;
+    cout << "\nPodaj element do modyfikacji - ";
+    cin >> element;
+    if (element < 1 || element > n)
+    {
+        cout << "Nieprawidlowy element!" << endl;
+        return 0;
+    }
+
+    Node* elementModyfication = head;
+    cout << "[DEBUG] Start szukania do modyfikacji: elementModyfication = head (" << elementModyfication << ")" << endl;
+    for (int i = 1; i < element && elementModyfication != nullptr; i++)
+    {
+        cout << "[DEBUG] Krok i=" << i << ": elementModyfication=" << elementModyfication
+            << " (key=" << elementModyfication->key << ") -> ide na next" << endl;
+        elementModyfication = elementModyfication->next;
+    }
+
+    if (elementModyfication != nullptr)
+    {
+        cout << "[DEBUG] Znaleziono do modyfikacji: adres=" << elementModyfication
+            << " (stary key=" << elementModyfication->key
+            << ", stare data=" << elementModyfication->data << ")" << endl;
+    }
+
+    cout << "Write new integer number: ";
+    cin >> key;
+    cout << "Write new string: ";
+    cin >> data;
+    modifyElement(elementModyfication, key, data);
+    cout << "[DEBUG] Po modifyElement -> nowy key=" << key << ", nowe data=" << data << endl;
+    displayList();
+    func();
+
+    int z;
+    cout << "\nPodaj numer szukanego elementu: ";
+    cin >> z;
+    cout << "[DEBUG] Wywoluje info(foundNode(" << z << "))" << endl;
+    info(foundNode(z));
+
+    int y;
+    cout << "\nPodaj klucz elementu ktorego chcesz usunac: ";
+    cin >> y;
+    cout << "[DEBUG] Wywoluje deleteAll(" << y << "), head przed = " << head << endl;
+    deleteAll(y);
+    cout << "[DEBUG] Po deleteAll(" << y << "), head po = " << head << endl;
+    displayList();
+
+    cout << "\n[DEBUG] Wywoluje copyList(head)..." << endl;
+    Node* copiedHead = copyList(head);
+    cout << "[DEBUG] Oryginalny head = " << head << ", skopiowany copiedHead = " << copiedHead << endl;
+
+    cout << "Oryginal: ";
+    printList(head);
+    cout << "Kopia:    ";
+    printList(copiedHead);
+
+    if (copiedHead != nullptr)
+    {
+        cout << "[DEBUG] Zmieniam copiedHead->key z " << copiedHead->key << " na 999" << endl;
+        copiedHead->key = 999;
+    }
+
+    cout << "\nPo modyfikacji kopii:\n";
+    cout << "Oryginal: ";
+    printList(head);
+    cout << "Kopia:    ";
+    printList(copiedHead);
+    displayList();
+
+    int u;
+    cout << "\nPodaj klucz ktory chcesz znalezc: ";
+    cin >> u;
+    cout << "[DEBUG] Wywoluje findNode(" << u << ") na head = " << head << endl;
+    showSearchResult(findNode(u), u);
+
+    cout << "\n[DEBUG] Zwalniam pamiec obu list (freeList)..." << endl;
+    freeList(head);
+    freeList(copiedHead);
+    cout << "[DEBUG] Po freeList: head = " << head << ", copiedHead = " << copiedHead << endl;
 
    
-   
+  
 
+    return 0;
 
-
-
-    
 
 
 
